@@ -344,6 +344,12 @@ private fun LevelDetailContent(
                                                     context.getString(R.string.level_import_unavailable),
                                                 )
                                             }
+                                        } catch (_: IllegalArgumentException) {
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar(
+                                                    context.getString(R.string.level_import_unavailable),
+                                                )
+                                            }
                                         }
                                     },
                                     modifier = Modifier.fillMaxWidth(),

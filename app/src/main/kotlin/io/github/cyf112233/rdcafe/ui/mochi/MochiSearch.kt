@@ -767,6 +767,8 @@ private fun MochiLevelDetailContent(
                                         uriHandler.openUri(portImportUri(level))
                                     } catch (_: ActivityNotFoundException) {
                                         toast.show(context.getString(R.string.level_import_unavailable))
+                                    } catch (_: IllegalArgumentException) {
+                                        toast.show(context.getString(R.string.level_import_unavailable))
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth(),
