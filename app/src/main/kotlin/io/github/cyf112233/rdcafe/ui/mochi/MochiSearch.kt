@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -63,6 +62,7 @@ import io.github.cyf112233.rdcafe.ui.viewmodel.SearchViewModel
 import io.github.cyf112233.rdcafe.ui.viewmodel.SimpleViewModelFactory
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.FloatingActionButton
 import ui.feice.mochi.basic.MochiActivityIndicator
 import ui.feice.mochi.basic.MochiBarIconButton
 import ui.feice.mochi.basic.MochiButton
@@ -70,7 +70,6 @@ import ui.feice.mochi.basic.MochiButtonStyle
 import ui.feice.mochi.basic.MochiChip
 import ui.feice.mochi.basic.MochiChipGroup
 import ui.feice.mochi.basic.MochiEmptyState
-import ui.feice.mochi.basic.MochiFloatingActionButton
 import ui.feice.mochi.basic.MochiIconButton
 import ui.feice.mochi.basic.MochiSheet
 import ui.feice.mochi.basic.MochiSheetContent
@@ -415,7 +414,7 @@ private fun MochiSearchListPane(
         }
 
         if (showBackToTop) {
-            MochiFloatingActionButton(
+            FloatingActionButton(
                 onClick = {
                     scope.launch { listState.animateScrollToTop() }
                 },
@@ -423,10 +422,12 @@ private fun MochiSearchListPane(
                     .align(Alignment.BottomEnd)
                     .padding(end = 16.dp)
                     .padding(bottom = MochiTabScaffoldDefaults.contentBottomPadding()),
+                containerColor = MochiTheme.colorScheme.primary,
             ) {
                 MochiLucideIcon(
                     name = "arrow-up",
                     size = 24.dp,
+                    tint = MochiTheme.colorScheme.onPrimary,
                     contentDescription = stringResource(R.string.cd_back_to_top),
                 )
             }
