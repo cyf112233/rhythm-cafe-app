@@ -1,6 +1,7 @@
 package io.github.cyf112233.rdcafe.ui.component
 
 import android.net.Uri
+import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -324,6 +326,13 @@ fun isChineseLanguage(): Boolean {
 fun tagLabel(tag: String): String {
     if (!isChineseLanguage()) return tag
     return chineseTagLabels[tag.trim().lowercase(Locale.ROOT)] ?: tag
+}
+
+suspend fun LazyListState.animateScrollToTop() {
+    // animateScrollToItem runs at Default priority and gets cancelled while a user fling
+    // is still active; take the scroll lock first to stop any in-progress fling.
+    scroll(MutatePriority.UserInput) { }
+    animateScrollToItem(0)
 }
 
 fun portImportUri(level: RDLevel): String {

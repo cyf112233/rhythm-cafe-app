@@ -53,6 +53,7 @@ import io.github.cyf112233.rdcafe.ui.component.InfiniteProgressIndicatorCompat
 import io.github.cyf112233.rdcafe.ui.component.LevelCard
 import io.github.cyf112233.rdcafe.ui.component.LoadingState
 import io.github.cyf112233.rdcafe.ui.component.StateBox
+import io.github.cyf112233.rdcafe.ui.component.animateScrollToTop
 import io.github.cyf112233.rdcafe.ui.component.difficultyLabel
 import io.github.cyf112233.rdcafe.ui.component.tagLabel
 import io.github.cyf112233.rdcafe.ui.toLoadError
@@ -255,7 +256,7 @@ private fun SearchListPane(
             if (showBackToTop) {
                 FloatingActionButton(
                     onClick = {
-                        scope.launch { listState.animateScrollToItem(0) }
+                        scope.launch { listState.animateScrollToTop() }
                     },
                 ) {
                     Icon(

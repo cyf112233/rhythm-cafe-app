@@ -48,6 +48,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.cyf112233.rdcafe.R
 import io.github.cyf112233.rdcafe.ui.LoadError
+import io.github.cyf112233.rdcafe.ui.component.animateScrollToTop
 import io.github.cyf112233.rdcafe.ui.component.bpmLabel
 import io.github.cyf112233.rdcafe.ui.component.difficultyLabel
 import io.github.cyf112233.rdcafe.ui.component.playersLabel
@@ -416,7 +417,7 @@ private fun MochiSearchListPane(
         if (showBackToTop) {
             MochiFloatingActionButton(
                 onClick = {
-                    scope.launch { listState.animateScrollToItem(0) }
+                    scope.launch { listState.animateScrollToTop() }
                 },
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
