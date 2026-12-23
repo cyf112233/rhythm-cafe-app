@@ -95,6 +95,7 @@ fun MainShell() {
         navigator.push(Route.GroupMembers(clubId, clubName))
     }
     val onOpenPeerReview: () -> Unit = { navigator.push(Route.PeerReview) }
+    val onOpenMyLevels: () -> Unit = { navigator.push(Route.MyLevels) }
 
     if (isWide) {
         val railState = rememberNavigationRailState(
@@ -134,6 +135,7 @@ fun MainShell() {
                     onOpenLogin = onOpenLogin,
                     onOpenGroup = onOpenGroup,
                     onOpenPeerReview = onOpenPeerReview,
+                    onOpenMyLevels = onOpenMyLevels,
                 )
             }
         }
@@ -187,6 +189,7 @@ fun MainShell() {
                     onOpenLogin = onOpenLogin,
                     onOpenGroup = onOpenGroup,
                     onOpenPeerReview = onOpenPeerReview,
+                    onOpenMyLevels = onOpenMyLevels,
                 )
             }
         }
@@ -202,6 +205,7 @@ private fun TabContent(
     onOpenLogin: () -> Unit,
     onOpenGroup: (String, String) -> Unit,
     onOpenPeerReview: () -> Unit,
+    onOpenMyLevels: () -> Unit,
 ) {
     when (index) {
         0 -> HomeTab(
@@ -218,6 +222,7 @@ private fun TabContent(
             onOpenLogin = onOpenLogin,
             onOpenGroup = onOpenGroup,
             onOpenPeerReview = onOpenPeerReview,
+            onOpenMyLevels = onOpenMyLevels,
         )
 
         else -> SettingsTab()

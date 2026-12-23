@@ -377,17 +377,25 @@ suspend fun LazyListState.animateScrollToTop() {
     animateScrollToItem(0)
 }
 
-fun portImportUri(level: RDLevel): String {
-    val httpsUrl = level.rdzipUrl.ifBlank {
-        "https://rhythm.cafe/levels/${level.id}/download/"
-    }
-    return Uri.Builder()
-        .scheme("rdandroid")
-        .authority("import")
-        .appendQueryParameter("url", httpsUrl)
-        .build()
-        .toString()
-}
+private fun portLevelUrl(level: RDLevel): String =
+    level.rdzipUrl.ifBlank { "https://rhythm.cafe/levels/${level.id}/download/" }
+
+/** Lets RDAndroid download and install [level] through its notification flow. */
+fun portImportUri(level: RDLevel): String = Uri.Builder()
+    .scheme("rdandroid")
+    .authority("silent")
+    .appendQueryParameter("url", portLevelUrl(level))
+    .appendQueryParameter("id", level.id)
+    .build()
+    .toString()
+
+/** Opens [level] in the RDAndroid editor. */
+fun portEditorUri(level: RDLevel): String = Uri.Builder()
+    .scheme("rdandroid")
+    .authority("open")
+    .appendQueryParameter("url", portLevelUrl(level))
+    .build()
+    .toString()
 
 private val chineseTagLabels = mapOf(
     "1p" to "单人",

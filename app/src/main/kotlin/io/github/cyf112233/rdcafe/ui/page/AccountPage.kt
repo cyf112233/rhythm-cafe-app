@@ -60,6 +60,7 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Close
 import top.yukonga.miuix.kmp.icon.extended.Community
 import top.yukonga.miuix.kmp.icon.extended.Contacts
+import top.yukonga.miuix.kmp.icon.extended.Music
 import top.yukonga.miuix.kmp.icon.extended.Tune
 import top.yukonga.miuix.kmp.overlay.OverlayDialog
 import top.yukonga.miuix.kmp.preference.ArrowPreference
@@ -74,6 +75,7 @@ fun AccountTab(
     onOpenLogin: () -> Unit,
     onOpenGroup: (String, String) -> Unit,
     onOpenPeerReview: () -> Unit,
+    onOpenMyLevels: () -> Unit,
 ) {
     val container = LocalAppContainer.current
     val viewModel: AccountViewModel = viewModel(
@@ -137,6 +139,28 @@ fun AccountTab(
                     item(key = "profile") {
                         CenteredSection {
                             ProfileCard(user = current.user)
+                        }
+                    }
+                    item(key = "my_levels_header") {
+                        CenteredSection {
+                            SmallTitle(stringResource(R.string.account_section_content))
+                        }
+                    }
+                    item(key = "my_levels_card") {
+                        CenteredSection {
+                            Card(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp)
+                                    .padding(bottom = 12.dp),
+                            ) {
+                                ArrowPreference(
+                                    title = stringResource(R.string.account_my_levels_title),
+                                    summary = stringResource(R.string.account_my_levels_summary),
+                                    startAction = { Icon(MiuixIcons.Music, contentDescription = null) },
+                                    onClick = onOpenMyLevels,
+                                )
+                            }
                         }
                     }
                     item(key = "groups_header") {

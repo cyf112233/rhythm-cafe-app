@@ -138,6 +138,27 @@ class RepositoryControllerTest {
         assertNull(store.csrfToken)
     }
 
+    @Test
+    fun `LevelRepository myLevels queries submitter with all review and hidden filters`(): Unit = runBlocking {
+        val engine = FakeHttpEngine {
+            cafe.rdcafe.core.http.HttpResponse(
+                200,
+                emptyMap(),
+                searchJson(listOf("r1"), limit = 10, offset = 10, total = 1),
+            )
+        }
+        val repository = LevelRepository(apiWith(engine))
+        val result = repository.myLevels("u42", page = 2, perPage = 10)
+
+        assertEquals(listOf("r1"), result.items.map { it.id })
+        val url = engine.requests.single().url
+        assertTrue(url.contains("submitter_id=u42"))
+        assertTrue(url.contains("peer_review=all"))
+        assertTrue(url.contains("show_hidden=all"))
+        assertTrue(url.contains("page=2"))
+        assertTrue(url.contains("per_page=10"))
+    }
+
     private fun page(
         ids: List<String>,
         page: Int,

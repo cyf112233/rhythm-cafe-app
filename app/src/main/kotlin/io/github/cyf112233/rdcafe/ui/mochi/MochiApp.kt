@@ -81,6 +81,20 @@ fun MochiApp(
                                 onBack = { navigator.pop() },
                             )
                         }
+                        entry<Route.MyLevels> {
+                            MochiMyLevelsPage(
+                                onBack = { navigator.pop() },
+                                onOpenLevel = { id -> navigator.push(Route.LevelDetail(id)) },
+                                onEditLevel = { id -> navigator.push(Route.LevelEdit(id)) },
+                            )
+                        }
+                        entry<Route.LevelEdit> { route ->
+                            MochiLevelEditPage(
+                                levelId = route.id,
+                                onBack = { navigator.pop() },
+                                onSaved = { navigator.pop() },
+                            )
+                        }
                     }
                 }
             }

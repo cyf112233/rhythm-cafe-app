@@ -4,6 +4,7 @@ import android.content.Context
 import cafe.rdcafe.core.RhythmCafeClient
 import cafe.rdcafe.core.auth.AuthStore
 import cafe.rdcafe.core.auth.PersistentAuthStore
+import io.github.cyf112233.rdcafe.ui.MyLevelsRefreshBus
 import io.github.cyf112233.rdcafe.ui.SearchRequestBus
 
 class AppContainer(context: Context) {
@@ -20,4 +21,6 @@ class AppContainer(context: Context) {
     val client: RhythmCafeClient = RhythmCafeClient.create(authStore = authStore)
 
     val searchRequests = SearchRequestBus()
+
+    val myLevelsRefresh = MyLevelsRefreshBus()
 }

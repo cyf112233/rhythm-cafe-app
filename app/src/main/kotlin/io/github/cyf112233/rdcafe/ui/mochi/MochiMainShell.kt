@@ -146,6 +146,7 @@ fun MochiMainShell() {
                     navigator.push(Route.GroupMembers(clubId, clubName))
                 },
                 onOpenPeerReview = { navigator.push(Route.PeerReview) },
+                onOpenMyLevels = { navigator.push(Route.MyLevels) },
             )
 
             else -> MochiSettingsTab()
@@ -318,6 +319,7 @@ private fun MochiAccountTab(
     onOpenLogin: () -> Unit,
     onOpenGroup: (String, String) -> Unit,
     onOpenPeerReview: () -> Unit,
+    onOpenMyLevels: () -> Unit,
 ) {
     val container = LocalAppContainer.current
     val viewModel: AccountViewModel = viewModel(
@@ -389,6 +391,19 @@ private fun MochiAccountTab(
                     item(key = "profile") {
                         MochiListSection {
                             MochiProfileRow(current.user)
+                        }
+                    }
+                    item(key = "my_levels") {
+                        MochiListSection(
+                            header = stringResource(R.string.account_section_content),
+                        ) {
+                            MochiListRow(
+                                title = stringResource(R.string.account_my_levels_title),
+                                subtitle = stringResource(R.string.account_my_levels_summary),
+                                leading = { MochiLucideIcon("list-music", size = 22.dp) },
+                                chevron = true,
+                                onClick = onOpenMyLevels,
+                            )
                         }
                     }
                     item(key = "groups") {

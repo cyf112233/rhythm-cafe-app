@@ -24,6 +24,12 @@ sealed interface Route : NavKey {
 
     @Serializable
     data class PeerReviewDetail(val id: String) : Route
+
+    @Serializable
+    data object MyLevels : Route
+
+    @Serializable
+    data class LevelEdit(val id: String) : Route
 }
 
 class Navigator(

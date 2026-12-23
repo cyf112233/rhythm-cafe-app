@@ -21,8 +21,10 @@ import io.github.cyf112233.rdcafe.ui.navigation.Navigator
 import io.github.cyf112233.rdcafe.ui.navigation.Route
 import io.github.cyf112233.rdcafe.ui.page.GroupMembersPage
 import io.github.cyf112233.rdcafe.ui.page.LevelDetailPage
+import io.github.cyf112233.rdcafe.ui.page.LevelEditPage
 import io.github.cyf112233.rdcafe.ui.page.LoginPage
 import io.github.cyf112233.rdcafe.ui.page.MainShell
+import io.github.cyf112233.rdcafe.ui.page.MyLevelsPage
 import io.github.cyf112233.rdcafe.ui.page.PeerReviewDetailPage
 import io.github.cyf112233.rdcafe.ui.page.PeerReviewPage
 import io.github.cyf112233.rdcafe.ui.theme.AppTheme
@@ -105,6 +107,20 @@ private fun MiuixApp(appearance: AppearancePreferences) {
                         PeerReviewDetailPage(
                             levelId = route.id,
                             onBack = { navigator.pop() },
+                        )
+                    }
+                    entry<Route.MyLevels> {
+                        MyLevelsPage(
+                            onBack = { navigator.pop() },
+                            onOpenLevel = { id -> navigator.push(Route.LevelDetail(id)) },
+                            onEditLevel = { id -> navigator.push(Route.LevelEdit(id)) },
+                        )
+                    }
+                    entry<Route.LevelEdit> { route ->
+                        LevelEditPage(
+                            levelId = route.id,
+                            onBack = { navigator.pop() },
+                            onSaved = { navigator.pop() },
                         )
                     }
                 }

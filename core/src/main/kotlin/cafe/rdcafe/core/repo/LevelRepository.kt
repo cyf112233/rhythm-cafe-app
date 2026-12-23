@@ -4,13 +4,18 @@ import cafe.rdcafe.core.api.BridgeResult
 import cafe.rdcafe.core.api.DownloadInfo
 import cafe.rdcafe.core.api.DownloadedLevel
 import cafe.rdcafe.core.api.RhythmCafeApi
+import cafe.rdcafe.core.model.EditLevelProps
+import cafe.rdcafe.core.model.EmptyProps
 import cafe.rdcafe.core.model.FacetDistribution
 import cafe.rdcafe.core.model.FacetField
 import cafe.rdcafe.core.model.FacetValue
 import cafe.rdcafe.core.model.HomeProps
+import cafe.rdcafe.core.model.LevelPayload
 import cafe.rdcafe.core.model.LevelSearchQuery
 import cafe.rdcafe.core.model.LevelViewProps
+import cafe.rdcafe.core.model.PeerReviewFilter
 import cafe.rdcafe.core.model.RDLevel
+import cafe.rdcafe.core.model.ShowHidden
 import java.nio.file.Path
 
 data class SearchPage(
@@ -87,4 +92,23 @@ class LevelRepository(
 
     suspend fun downloadLevel(levelId: String, destinationDir: Path): DownloadedLevel? =
         api.downloadLevel(levelId, destinationDir)
+
+    /** Lists all levels submitted by [userId], including pending/rejected and hidden ones. */
+    suspend fun myLevels(userId: String, page: Int = 1, perPage: Int = 20): SearchPage =
+        search(
+            LevelSearchQuery(
+                page = page,
+                perPage = perPage,
+                submitterId = userId,
+                peerReview = PeerReviewFilter.ALL,
+                showHidden = ShowHidden.ALL,
+            ),
+        )
+
+    suspend fun editLevel(levelId: String): BridgeResult<EditLevelProps> = api.editLevel(levelId)
+
+    suspend fun updateLevel(levelId: String, payload: LevelPayload): BridgeResult<EditLevelProps> =
+        api.updateLevel(levelId, payload)
+
+    suspend fun deleteLevel(levelId: String): BridgeResult<EmptyProps> = api.deleteLevel(levelId)
 }
