@@ -44,6 +44,7 @@ import cafe.rdcafe.core.model.ApprovalStatus
 import cafe.rdcafe.core.model.ClubRole
 import io.github.cyf112233.rdcafe.R
 import io.github.cyf112233.rdcafe.ui.asString
+import io.github.cyf112233.rdcafe.ui.component.prepareLoginWebView
 import io.github.cyf112233.rdcafe.ui.resolve
 import io.github.cyf112233.rdcafe.ui.theme.LocalAppContainer
 import io.github.cyf112233.rdcafe.ui.viewmodel.GroupMembersViewModel
@@ -163,6 +164,7 @@ fun MochiLoginPage(
 
                     is LoginUiState.Authorize -> {
                         val url = current.url
+                        val cookieHeader = current.cookieHeader
                         Column(modifier = Modifier.fillMaxSize()) {
                             Text(
                                 text = stringResource(R.string.login_hint),
@@ -177,11 +179,7 @@ fun MochiLoginPage(
                                     modifier = Modifier.fillMaxWidth().weight(1f),
                                     factory = { viewContext ->
                                         WebView(viewContext).apply {
-                                            settings.javaScriptEnabled = true
-                                            settings.domStorageEnabled = true
-                                            settings.allowFileAccess = false
-                                            settings.allowContentAccess = false
-                                            CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                            prepareLoginWebView(cookieHeader)
                                             webViewClient = object : WebViewClient() {
                                                 override fun onPageFinished(view: WebView?, pageUrl: String?) {
                                                     val cookies = CookieManager.getInstance()

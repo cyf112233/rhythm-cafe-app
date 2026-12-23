@@ -319,7 +319,7 @@ class AccountViewModel(
 sealed interface LoginUiState {
     data object Preparing : LoginUiState
     data class Error(val error: LoadError? = null) : LoginUiState
-    data class Authorize(val url: String) : LoginUiState
+    data class Authorize(val url: String, val cookieHeader: String?) : LoginUiState
     data class PageError(val message: String) : LoginUiState
     data object Success : LoginUiState
 }
@@ -345,7 +345,10 @@ class LoginViewModel(
             _state.value = LoginUiState.Preparing
             try {
                 when (val result = client.account.startDiscordLogin(null)) {
-                    is DiscordLoginStart.Authorize -> _state.value = LoginUiState.Authorize(result.url)
+                    is DiscordLoginStart.Authorize -> _state.value = LoginUiState.Authorize(
+                        result.url,
+                        client.account.loginCookieHeader(),
+                    )
                     is DiscordLoginStart.AlreadyAuthenticated -> completeWithCookies(null)
                 }
             } catch (e: CancellationException) {

@@ -1,6 +1,9 @@
 package io.github.cyf112233.rdcafe.ui.component
 
 import android.net.Uri
+import android.view.ViewGroup
+import android.webkit.CookieManager
+import android.webkit.WebView
 import androidx.compose.foundation.MutatePriority
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +52,45 @@ import top.yukonga.miuix.kmp.squircle.squircleClip
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.PressFeedbackType
 import java.util.Locale
+
+private val WEBVIEW_VERSION_TOKEN = Regex("""Version/\d+(\.\d+)*\s*""")
+
+private const val FALLBACK_USER_AGENT =
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+
+private fun browserUserAgent(platformUserAgent: String?): String {
+    val stripped = platformUserAgent
+        ?.replace("; wv", "")
+        ?.replace(WEBVIEW_VERSION_TOKEN, "")
+        ?.replace(Regex(" {2,}"), " ")
+        ?.trim()
+    return stripped?.takeIf { it.contains("Chrome/") } ?: FALLBACK_USER_AGENT
+}
+
+/**
+ * Discord's login page collapses to a blank screen in Android WebView unless the
+ * view has MATCH_PARENT layout params and the WebView-only user agent tokens
+ * (`; wv`, `Version/4.0`) are stripped. Also seed the pending OAuth session
+ * cookies so the callback's allauth state check can succeed.
+ */
+fun WebView.prepareLoginWebView(cookieHeader: String?) {
+    layoutParams = ViewGroup.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.MATCH_PARENT,
+    )
+    settings.javaScriptEnabled = true
+    settings.domStorageEnabled = true
+    settings.allowFileAccess = false
+    settings.allowContentAccess = false
+    settings.userAgentString = browserUserAgent(settings.userAgentString)
+    val cookies = CookieManager.getInstance()
+    cookies.setAcceptThirdPartyCookies(this, true)
+    cookieHeader
+        ?.split("; ")
+        ?.filter { it.contains('=') }
+        ?.forEach { cookies.setCookie("https://rhythm.cafe", "$it; Path=/") }
+    cookies.flush()
+}
 
 @Composable
 fun LazyItemScope.StateBox(content: @Composable ColumnScope.() -> Unit) {

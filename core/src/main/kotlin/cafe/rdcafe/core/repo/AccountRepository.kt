@@ -5,6 +5,7 @@ import cafe.rdcafe.core.api.BridgeResult
 import cafe.rdcafe.core.api.DiscordLoginStart
 import cafe.rdcafe.core.api.RhythmCafeApi
 import cafe.rdcafe.core.auth.AuthStore
+import cafe.rdcafe.core.http.HttpUtil
 import cafe.rdcafe.core.model.ApiKeyProps
 import cafe.rdcafe.core.model.BridgeUser
 import cafe.rdcafe.core.model.DeleteAccountProps
@@ -71,6 +72,14 @@ class AccountRepository(
 
     suspend fun startDiscordLogin(next: String? = null): DiscordLoginStart =
         api.startDiscordLogin(next)
+
+    /** Cookie header for the pending OAuth session, used to seed the login WebView. */
+    fun loginCookieHeader(): String? = HttpUtil.buildCookieHeader(
+        mapOf(
+            "sessionid" to authStore.sessionId.orEmpty(),
+            "csrftoken" to authStore.csrfToken.orEmpty(),
+        ),
+    )
 
     /** Call with `Set-Cookie` values captured from the OAuth callback WebView redirect. */
     fun captureCookies(setCookieHeaders: List<String>) {

@@ -32,6 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.cyf112233.rdcafe.R
 import io.github.cyf112233.rdcafe.ui.asString
 import io.github.cyf112233.rdcafe.ui.component.InfiniteProgressIndicatorCompat
+import io.github.cyf112233.rdcafe.ui.component.prepareLoginWebView
 import io.github.cyf112233.rdcafe.ui.theme.LocalAppContainer
 import io.github.cyf112233.rdcafe.ui.viewmodel.LoginUiState
 import io.github.cyf112233.rdcafe.ui.viewmodel.LoginViewModel
@@ -132,6 +133,7 @@ fun LoginPage(
 
                 is LoginUiState.Authorize -> {
                     val url = current.url
+                    val cookieHeader = current.cookieHeader
                     Column(modifier = Modifier.fillMaxSize()) {
                         Text(
                             text = stringResource(R.string.login_hint),
@@ -144,11 +146,7 @@ fun LoginPage(
                                 modifier = Modifier.fillMaxSize(),
                                 factory = { context ->
                                     WebView(context).apply {
-                                        settings.javaScriptEnabled = true
-                                        settings.domStorageEnabled = true
-                                        settings.allowFileAccess = false
-                                        settings.allowContentAccess = false
-                                        CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                        prepareLoginWebView(cookieHeader)
                                         webViewClient = object : WebViewClient() {
                                             override fun onPageFinished(view: WebView?, pageUrl: String?) {
                                                 val cookies = CookieManager.getInstance()
