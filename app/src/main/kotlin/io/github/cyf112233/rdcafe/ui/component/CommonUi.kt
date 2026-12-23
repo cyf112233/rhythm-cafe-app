@@ -385,7 +385,6 @@ fun portImportUri(level: RDLevel): String = Uri.Builder()
     .scheme("rdandroid")
     .authority("silent")
     .appendQueryParameter("url", portLevelUrl(level))
-    .appendQueryParameter("id", level.id)
     .build()
     .toString()
 
